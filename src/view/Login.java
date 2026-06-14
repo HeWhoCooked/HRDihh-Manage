@@ -3,12 +3,13 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
+
 import controller.LoginController;
 import utility.DataBase;
 import javax.swing.JOptionPane;
 
 public class Login extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Login.class.getName());
 
     /**
@@ -150,8 +151,9 @@ public class Login extends javax.swing.JFrame {
         String username = TFLoginNama.getText();
         String password = new String(TFPassword.getPassword());
         if (LoginController.loginHRD(username, password)) {
+            utility.Session.setLoggedInUser(username); 
             JOptionPane.showMessageDialog(this, "Login berhasil!");
-            new Dashboard(username).setVisible(true);
+            new Dashboard().setVisible(true);
             dispose();
         } else {
             JOptionPane.showMessageDialog(this, "Login gagal! Lu siape");

@@ -108,9 +108,9 @@ public class DataBase {
             koneksi.createStatement().execute(insertJabatan);
 
             koneksi.createStatement().execute("INSERT INTO pengguna (username, password, role) VALUES "
-                    + "('Jaw', '123456', 'HRD'), "
-                    + "('Bintang', 'sayakanlawan', 'HRD'), "
-                    + "('Julian', 'hidupjulian', 'HRD')");
+                    + "('Jaw Syanito', '123456', 'HRD'), "
+                    + "('Bintang Syahlevi', 'sayakanlawan', 'HRD'), "
+                    + "('Julian Manasye', 'hidupjulian', 'HRD')");
 
             insertKaryawanAwal();
 
@@ -543,7 +543,7 @@ public class DataBase {
             ps.setInt(1, karyawanId);
             ResultSet rs = ps.executeQuery();
             if (rs.next() && rs.getInt("total") > 0) {
-                return rs.getInt("total") * 20000;
+                return rs.getInt("total") * 10000;
             }
         } catch (SQLException e) {
             e.printStackTrace();

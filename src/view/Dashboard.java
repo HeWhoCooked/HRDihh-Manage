@@ -4,6 +4,8 @@
  */
 package view;
 
+import utility.Session;
+
 /**
  *
  * @author stevedownes
@@ -16,10 +18,6 @@ public class Dashboard extends javax.swing.JFrame {
      * Creates new form Dashboard
      */
     public Dashboard() {
-        this("user");
-    }
-
-    public Dashboard(String username) {
         initComponents();
         this.setExtendedState(javax.swing.JFrame.MAXIMIZED_BOTH);
 
@@ -39,6 +37,10 @@ public class Dashboard extends javax.swing.JFrame {
         RotasiBT.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         RotasiBT.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
 
+        String username = Session.getLoggedInUser();
+        if (username == null) {
+            username = "user";
+        }
         SelamatLB.setText("Selamat datang, " + username + "!");
     }
 
@@ -181,6 +183,7 @@ public class Dashboard extends javax.swing.JFrame {
     }//GEN-LAST:event_AbsensiBTActionPerformed
 
     private void ExitDBBTActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ExitDBBTActionPerformed
+        utility.Session.clearSession();
         new Login().setVisible(true);
         dispose();
     }//GEN-LAST:event_ExitDBBTActionPerformed

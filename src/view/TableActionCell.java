@@ -35,8 +35,8 @@ public class TableActionCell extends AbstractCellEditor implements TableCellRend
                 String nama = table.getValueAt(row, 1).toString();
                 Pegawai p = cariPegawaiByNama(nama);
                 if (p != null) {
+                    parentFrame.dispose(); 
                     new InfoLengkap(p.getId()).setVisible(true);
-                    
                 }
             }
         });
@@ -48,6 +48,7 @@ public class TableActionCell extends AbstractCellEditor implements TableCellRend
                 String nama = table.getValueAt(row, 1).toString();
                 Pegawai p = cariPegawaiByNama(nama);
                 if (p != null) {
+                    parentFrame.dispose(); 
                     new EditData(p.getId()).setVisible(true);
                 }
             }
