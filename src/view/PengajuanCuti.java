@@ -46,8 +46,6 @@ public class PengajuanCuti extends javax.swing.JFrame {
         jPanel2 = new javax.swing.JPanel();
         BackKwnBT = new javax.swing.JButton();
         pnlTempatTabel = new javax.swing.JPanel();
-        jScrollPane2 = new javax.swing.JScrollPane();
-        jList1 = new javax.swing.JList<>();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -83,27 +81,12 @@ public class PengajuanCuti extends javax.swing.JFrame {
         pnlTempatTabel.setBorder(javax.swing.BorderFactory.createEmptyBorder(30, 30, 30, 30));
         pnlTempatTabel.setFont(new java.awt.Font("Roboto", 1, 18)); // NOI18N
         pnlTempatTabel.setLayout(new javax.swing.BoxLayout(pnlTempatTabel, javax.swing.BoxLayout.LINE_AXIS));
-
-        jList1.setBackground(new java.awt.Color(255, 255, 255));
-        jList1.setFont(new java.awt.Font("Roboto", 0, 24)); // NOI18N
-        jList1.setForeground(new java.awt.Color(0, 0, 0));
-        jList1.setModel(new javax.swing.AbstractListModel<String>() {
-            String[] strings = { "Item 1", "Item 2", "Item 3", "Item 4", "Item 5" };
-            public int getSize() { return strings.length; }
-            public String getElementAt(int i) { return strings[i]; }
-        });
-        jScrollPane2.setViewportView(jList1);
-
-        pnlTempatTabel.add(jScrollPane2);
-
         getContentPane().add(pnlTempatTabel, java.awt.BorderLayout.CENTER);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void buatTabelCuti() {
-        // Hapus semua komponen lama di pnlTempatTabel
-        pnlTempatTabel.removeAll();
         pnlTempatTabel.setLayout(new BorderLayout());
 
         // Model tabel
@@ -317,10 +300,8 @@ public class PengajuanCuti extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton BackKwnBT;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JList<String> jList1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
-    private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JPanel pnlHeader;
     private javax.swing.JPanel pnlTempatTabel;
     // End of variables declaration//GEN-END:variables
